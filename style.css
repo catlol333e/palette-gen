@@ -69,15 +69,14 @@ body {
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color 0.2s;
 }
 
 #lang:hover {
   border-color: var(--accent1);
-  background: #f0f0f0;
 }
 
-/* чтобы выпадающий список тоже был читаемым */
+/* вот это чинит выпадающий список */
 #lang option {
   background: #ffffff;
   color: #000000;
