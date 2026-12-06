@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title">Генератор палитр</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="topbar">
+    <div class="logo">
+      <span class="logo-dot"></span>
+      <span data-i18n="title">Генератор палитр</span>
+    </div>
+    <select id="lang" aria-label="Language">
+      <option value="ru">RU</option>
+      <option value="en">EN</option>
+      <option value="es">ES</option>
+    </select>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="heroTitle">Цвета из любой картинки</h1>
+      <p data-i18n="heroSub">Загрузи фото — получи готовую палитру с кодами HEX. Кликни, чтобы скопировать.</p>
+    </section>
+
+    <label class="dropzone" id="dropzone">
+      <input type="file" id="file" accept="image/*" hidden>
+      <div class="dropzone-inner">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 16V4m0 0L7 9m5-5 5 5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round"/>
+        </svg>
+        <span class="dropzone-title" data-i18n="upload">Загрузить картинку</span>
+        <span class="dropzone-hint" data-i18n="dropHint">или перетащи файл сюда</span>
+      </div>
+    </label>
+
+    <div id="preview"></div>
+    <div id="palette"></div>
+  </main>
+
+    <footer>
+    <span data-i18n="footer">Бесплатно · Без регистрации · Работает офлайн</span>
+  </footer>
+
+  <div class="particles" aria-hidden="true">
+    <canvas id="mountainCanvas"></canvas>
+    <div class="floaters" id="floaters"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>

@@ -1,0 +1,290 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --bg: #0b0b12;
+    --surface: rgba(255,255,255,0.05);
+    --border: rgba(255,255,255,0.1);
+    --text: #f2f2f7;
+    --muted: #8b8b9a;
+    --accent1: #7c5cff;
+    --accent2: #ff5c9d;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* мягкое свечение на фоне — статичное, видеокарту не грузит */
+.bg-glow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+    radial-gradient(600px circle at 20% 0%, rgba(124,92,255,0.18), transparent 60%),
+    radial-gradient(600px circle at 80% 100%, rgba(255,92,157,0.14), transparent 60%);
+    pointer-events: none;
+}
+
+/* ---------- topbar ---------- */
+.topbar {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 48px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.2px;
+}
+
+.logo-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    box-shadow: 0 0 12px rgba(124,92,255,0.6);
+}
+
+#lang {
+padding: 8px 12px;
+border-radius: 10px;
+border: 1px solid var(--border);
+background: var(--surface);
+color: var(--text);
+font-size: 0.85rem;
+cursor: pointer;
+backdrop-filter: blur(10px);
+transition: border-color 0.2s;
+}
+#lang:hover { border-color: rgba(255,255,255,0.25); }
+
+/* ---------- основное ---------- */
+main {
+    width: 100%;
+    max-width: 760px;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- герой ---------- */
+.hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 20%, #b9a8ff 60%, #ff9bc4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+/* ---------- дропзона ---------- */
+.dropzone {
+    display: block;
+    border: 1.5px dashed var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    cursor: pointer;
+    transition: border-color 0.25s, background 0.25s, transform 0.15s;
+    margin-bottom: 24px;
+}
+
+.dropzone:hover {
+    border-color: rgba(124,92,255,0.6);
+    background: rgba(124,92,255,0.07);
+}
+
+.dropzone.dragover {
+    border-color: var(--accent1);
+    background: rgba(124,92,255,0.12);
+    transform: scale(1.005);
+}
+
+.dropzone-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.icon {
+    width: 36px;
+    height: 36px;
+    color: var(--accent1);
+    margin-bottom: 6px;
+}
+
+.dropzone-title {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.dropzone-hint {
+    font-size: 0.82rem;
+    color: var(--muted);
+}
+
+/* ---------- preview ---------- */
+#preview img {
+max-width: 100%;
+max-height: 280px;
+border-radius: 14px;
+display: block;
+margin: 0 auto 24px;
+border: 1px solid var(--border);
+}
+
+/* ---------- palette ---------- */
+#palette {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+gap: 12px;
+}
+
+.color {
+    aspect-ratio: 1;
+    border-radius: 14px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.15s;
+    border: 1px solid rgba(255,255,255,0.08);
+    animation: pop 0.35s ease backwards;
+}
+
+.color:hover { transform: translateY(-3px); }
+
+@keyframes pop {
+    from { opacity: 0; transform: scale(0.85); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- footer ---------- */
+footer {
+    width: 100%;
+    max-width: 760px;
+    text-align: center;
+    margin-top: 48px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- частицы внизу ---------- */
+.particles {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 300px;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+#mountainCanvas {
+display: block;
+width: 100%;
+height: 100%;
+}
+
+#mountainCanvas {
+display: block;
+width: 100%;
+height: 100%;
+animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%, 100% { opacity: 0.85; transform: translateY(0); }
+    50%      { opacity: 1;    transform: translateY(-4px); }
+}
+
+.floaters {
+    position: absolute;
+    inset: 0;
+}
+
+.cube {
+    position: absolute;
+    background: var(--accent1);
+    border-radius: 2px;
+    opacity: 0.35;
+    will-change: transform, opacity;
+    animation: floatCube linear infinite;
+}
+
+@keyframes floatCube {
+    0%   { transform: translateY(0)     rotate(0deg)   scale(0.9); opacity: 0.15; }
+    25%  { opacity: 0.35; }
+    50%  { transform: translateY(-10px) rotate(45deg)  scale(1);   opacity: 0.40; }
+    75%  { opacity: 0.25; }
+    100% { transform: translateY(0)     rotate(90deg)  scale(0.9); opacity: 0.15; }
+}
+
+/* ---------- анимация появления сверху ---------- */
+.topbar,
+.hero,
+.dropzone,
+#preview,
+#palette,
+footer {
+    opacity: 0;
+    transform: translateY(-40px);
+    animation: dropIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* каскад — каждый элемент чуть позже предыдущего */
+.topbar   { animation-delay: 0.05s; }
+.hero     { animation-delay: 0.15s; }
+.dropzone { animation-delay: 0.25s; }
+#preview  { animation-delay: 0.35s; }
+#palette  { animation-delay: 0.40s; }
+footer    { animation-delay: 0.50s; }
+
+@keyframes dropIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
