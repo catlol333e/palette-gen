@@ -61,18 +61,27 @@ body {
 }
 
 #lang {
-padding: 8px 12px;
-border-radius: 10px;
-border: 1px solid var(--border);
-background: var(--surface);
-color: var(--text);
-font-size: 0.85rem;
-cursor: pointer;
-backdrop-filter: blur(10px);
-transition: border-color 0.2s;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: #000000;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
 }
-#lang:hover { border-color: rgba(255,255,255,0.25); }
 
+#lang:hover {
+  border-color: var(--accent1);
+  background: #f0f0f0;
+}
+
+/* чтобы выпадающий список тоже был читаемым */
+#lang option {
+  background: #ffffff;
+  color: #000000;
+}
 /* ---------- основное ---------- */
 main {
     width: 100%;
