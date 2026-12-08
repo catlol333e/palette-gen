@@ -46,3 +46,59 @@ Both offline versions use your system's native WebKit engine to keep the file si
 **On Arch-based distros (CachyOS, Manjaro, EndeavourOS):**
 ```bash
 sudo pacman -S webkit2gtk-4.1 python-gobject
+```
+**On Debian/Ubuntu:*
+```bash
+sudo apt install libwebkit2gtk-4.1-0 python3-gi
+```
+**Troubleshooting: If the AppImage fails to start with a Disk quota exceeded error, your /tmp  directory may be too small. Run it with a custom temp directory:*
+```bash
+TMPDIR=~/tmp ./palette-gen-offline-x86_64.AppImage
+```
+**Run Locally (from source)**
+If you want to run the web version locally:
+```bash
+python3 -m http.server 8000
+```
+Then open http://localhost:8000
+
+**Note: don't open index.html via file:// — browsers block canvas pixel access on local files. Use a local server.**
+
+**Tech Stack**
+Web: Vanilla HTML, CSS, JavaScript, Canvas API for image color extraction
+
+Desktop (Linux): Python + WebKitGTK (wrapped in AppImage/tar.gz)
+
+Dependencies: Zero external libraries for the web version.
+
+### Support
+This project is free, open source, and always will be. No ads, no tracking, no paywalls.
+
+If it saves you time and you'd like to say thanks, you can send a small crypto donation. Every bit helps keep the project alive and motivates further development.
+
+**Crypto addresses**
+
+Bitcoin (BTC)
+```
+bc1qhzvclkls9mfhcurcxt2czmtvct73x0krhpdqw6
+```
+TRON (TRX / TRC-20)
+```
+TMrNoSRpW49Qd7LW9mtKAFC2CCPXPLgSFk
+```
+BNB Smart Chain (BSC) — USDT (BEP-20)
+```
+0x828becfa6079055f677A22e348d52c34dA47cfc5
+```
+Solana (SOL)
+```
+8CKyEt2PyVP8a2RWM1ZtLwnwnzHx9SRKJn6x1NKwebCF
+```
+### A note on donations
+**Donations are voluntary — the tool stays free for everyone regardless**
+
+They are not tax-deductible (this is not a registered charity)
+
+No perks or features are locked behind donations — everything is free
+
+Thank you for using Palette Generator!
