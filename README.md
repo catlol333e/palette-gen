@@ -47,11 +47,11 @@ Both offline versions use your system's native WebKit engine to keep the file si
 ```bash
 sudo pacman -S webkit2gtk-4.1 python-gobject
 ```
-**On Debian/Ubuntu:*
+**On Debian/Ubuntu:**
 ```bash
 sudo apt install libwebkit2gtk-4.1-0 python3-gi
 ```
-**Troubleshooting: If the AppImage fails to start with a Disk quota exceeded error, your /tmp  directory may be too small. Run it with a custom temp directory:*
+**Troubleshooting: If the AppImage fails to start with a Disk quota exceeded error, your /tmp  directory may be too small. Run it with a custom temp directory:**
 ```bash
 TMPDIR=~/tmp ./palette-gen-offline-x86_64.AppImage
 ```
